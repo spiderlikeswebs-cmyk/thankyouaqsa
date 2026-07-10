@@ -11,39 +11,44 @@
         I LOVE YOU SO MUCH, THAT ABSOLUTELY HAD ME MELTED AND MADE MY DAY. I DON'T KNOW HOW TO THANK YOU FOR IT, EVEN IF YOU DID NOT DO IT, I WAS SO HAPPY BUT NOW AS YOU HAVE DONE IT I AM REALLY THANKFUL TO YOU, AND I REALLY DO LOVE YOU ALOT. ❤️
     </div>
 
-    <button id="play-btn">Tap to Play Soft Music 🎵</button>
-
-    <!-- Soft background music (MP3 and OGG fallbacks) -->
-    <audio id="bg-music" loop>
-        <!-- A very soft piano piece by Kevin MacLeod -->
-        <source src="https://upload.wikimedia.org/wikipedia/commons/1/13/Prelude_in_C_%28BWV_846%29_-_Kevin_MacLeod.mp3" type="audio/mpeg">
-        <source src="https://upload.wikimedia.org/wikipedia/commons/b/b5/Moonlight_Sonata_-_1st_Movement.ogg" type="audio/ogg">
-    </audio>
+    <!-- Hidden YouTube Player for reliable soft music -->
+    <div id="player" style="position: absolute; top: -9999px; left: -9999px;"></div>
 
     <script>
-        var audio = document.getElementById('bg-music');
-        var playBtn = document.getElementById('play-btn');
+      // Load the YouTube IFrame Player API code asynchronously.
+      var tag = document.createElement('script');
+      tag.src = "https://www.youtube.com/iframe_api";
+      var firstScriptTag = document.getElementsByTagName('script')[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
-        // Play when button is clicked
-        playBtn.addEventListener('click', function(e) {
-            audio.play();
-            playBtn.style.opacity = '0';
-            setTimeout(function() {
-                playBtn.style.display = 'none';
-            }, 1000);
-            e.stopPropagation();
-        });
-
-        // Or play if they click anywhere else on the screen
-        document.body.addEventListener('click', function() {
-            if (audio.paused) {
-                audio.play();
-                playBtn.style.opacity = '0';
-                setTimeout(function() {
-                    playBtn.style.display = 'none';
-                }, 1000);
+      var player;
+      function onYouTubeIframeAPIReady() {
+        player = new YT.Player('player', {
+          height: '1',
+          width: '1',
+          videoId: '4Tr0otuiQuU', // Beautiful soft romantic piano music
+          playerVars: {
+            'autoplay': 1,
+            'loop': 1,
+            'controls': 0,
+            'showinfo': 0,
+            'autohide': 1,
+            'playlist': '4Tr0otuiQuU'
+          },
+          events: {
+            'onReady': function(event) {
+                event.target.playVideo();
             }
+          }
         });
+      }
+
+      // Start playing if user taps/clicks anywhere on the screen (Browser autoplay policy fallback)
+      document.body.addEventListener('click', function() {
+        if(player && typeof player.playVideo === 'function') {
+            player.playVideo();
+        }
+      });
     </script>
 </body>
 </html>
