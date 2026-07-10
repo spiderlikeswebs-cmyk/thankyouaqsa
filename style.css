@@ -1,15 +1,43 @@
-body, html {
+body {
     margin: 0;
     padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background-color: #050505;
-    font-family: 'Inter', sans-serif;
+    background-color: black;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: sans-serif;
 }
 
-canvas {
-    display: block;
-    width: 100vw;
-    height: 100vh;
+.message {
+    color: pink;
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-align: center;
+    max-width: 80%;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .message {
+        font-size: 1.5rem;
+        max-width: 95%;
+        padding: 0 15px;
+    }
+}
+
+#play-btn {
+    position: absolute;
+    bottom: 30px;
+    padding: 10px 20px;
+    background-color: transparent;
+    color: pink;
+    border: 2px solid pink;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 1s ease;
+    font-family: inherit;
+    z-index: 10;
 }
